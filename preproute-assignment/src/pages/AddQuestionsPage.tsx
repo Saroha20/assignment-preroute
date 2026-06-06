@@ -20,7 +20,8 @@ export default function AddQuestionsPage() {
   const { mutate: createQuestions } =
     useCreateQuestions();
 
-  const { data: test } = useTest(id || '');
+  const { data: test } =
+    useTest(id || '');
 
   const [questions, setQuestions] =
     useState<Question[]>([]);
@@ -73,7 +74,6 @@ export default function AddQuestionsPage() {
       <div className="flex gap-6 p-6">
 
         {/* Sidebar */}
-
         <div className="w-72 rounded-xl border border-gray-200 bg-white p-4">
 
           <h3 className="mb-6 font-semibold">
@@ -91,8 +91,7 @@ export default function AddQuestionsPage() {
                 onClick={() =>
                   setCurrentQuestion(index)
                 }
-                className={`flex w-full items-center justify-between rounded-lg border px-4 py-3 text-sm
-                ${
+                className={`flex w-full items-center justify-between rounded-lg border px-4 py-3 text-sm ${
                   currentQuestion === index
                     ? 'border-indigo-500 bg-indigo-50'
                     : 'border-gray-200'
@@ -111,15 +110,12 @@ export default function AddQuestionsPage() {
         </div>
 
         {/* Content */}
-
         <div className="flex-1 space-y-6">
 
           {/* Test Card */}
-
           <div className="rounded-xl border border-gray-200 bg-white p-6">
 
             <div className="mb-3 flex items-center gap-3">
-
               <span className="rounded-full bg-indigo-900 px-3 py-1 text-xs text-white">
                 {test?.type}
               </span>
@@ -139,7 +135,7 @@ export default function AddQuestionsPage() {
                 <span className="text-gray-500">
                   Subject:
                 </span>{' '}
-                {test?.subject_name}
+                {test?.subject}
               </div>
 
               <div>
@@ -160,7 +156,7 @@ export default function AddQuestionsPage() {
                 <span className="text-gray-500">
                   Topic:
                 </span>{' '}
-                {test?.topic_name}
+                {test?.topics?.join(', ')}
               </div>
 
               <div>
@@ -169,11 +165,11 @@ export default function AddQuestionsPage() {
                 </span>{' '}
                 {test?.total_marks}
               </div>
+
             </div>
           </div>
 
           {/* Question Counter */}
-
           <div className="flex items-center justify-between">
 
             <h2 className="text-lg font-semibold">
@@ -187,23 +183,21 @@ export default function AddQuestionsPage() {
             >
               MCQ
             </button>
+
           </div>
 
           {/* Question Form */}
-
           <div className="rounded-xl border border-gray-200 bg-white p-8">
             <QuestionForm
-  onAddQuestion={addQuestion}
-/>
+              onAddQuestion={addQuestion}
+            />
           </div>
 
           {/* Added Questions */}
-
           <div className="rounded-xl border border-gray-200 bg-white p-6">
 
             <h3 className="mb-5 text-lg font-semibold">
-              Added Questions (
-              {questions.length})
+              Added Questions ({questions.length})
             </h3>
 
             <div className="space-y-4">
@@ -222,32 +216,18 @@ export default function AddQuestionsPage() {
                   </p>
 
                   <div className="grid grid-cols-2 gap-2">
-
-                    <div>
-                      A. {q.option1}
-                    </div>
-
-                    <div>
-                      B. {q.option2}
-                    </div>
-
-                    <div>
-                      C. {q.option3}
-                    </div>
-
-                    <div>
-                      D. {q.option4}
-                    </div>
-
+                    <div>A. {q.option1}</div>
+                    <div>B. {q.option2}</div>
+                    <div>C. {q.option3}</div>
+                    <div>D. {q.option4}</div>
                   </div>
 
                   <div className="mt-3 text-green-600">
-                    Correct:
-                    {' '}
-                    {q.correct_option}
+                    Correct: {q.correct_option}
                   </div>
                 </div>
               ))}
+
             </div>
 
             <div className="mt-8 flex justify-between">
@@ -269,6 +249,7 @@ export default function AddQuestionsPage() {
 
             </div>
           </div>
+
         </div>
       </div>
     </DashboardLayout>

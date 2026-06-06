@@ -12,7 +12,7 @@ export default function DashboardPage() {
   const navigate = useNavigate();
 
   const {
-    data: tests,
+    data: tests = [],
     isLoading,
     isError,
   } = useTests();
@@ -41,6 +41,7 @@ export default function DashboardPage() {
           </div>
 
           <button
+            type="button"
             onClick={() =>
               navigate('/tests/create')
             }
@@ -64,7 +65,7 @@ export default function DashboardPage() {
 
         {!isLoading &&
           !isError &&
-          tests?.length === 0 && (
+          tests.length === 0 && (
             <div className="rounded-xl bg-white p-8 text-center shadow-sm">
               No tests found
             </div>
@@ -72,7 +73,7 @@ export default function DashboardPage() {
 
         {!isLoading &&
           !isError &&
-          tests?.length > 0 && (
+          tests.length > 0 && (
             <div className="overflow-hidden rounded-xl bg-white shadow-sm">
               <TestsTable
                 tests={tests}
@@ -81,20 +82,14 @@ export default function DashboardPage() {
                     ROUTES.TEST_EDIT(id)
                   )
                 }
-                onManageQuestions={(
-                  id
-                ) =>
+                onManageQuestions={(id) =>
                   navigate(
-                    ROUTES.TEST_QUESTIONS(
-                      id
-                    )
+                    ROUTES.TEST_QUESTIONS(id)
                   )
                 }
                 onPreview={(id) =>
                   navigate(
-                    ROUTES.TEST_PREVIEW(
-                      id
-                    )
+                    ROUTES.TEST_PREVIEW(id)
                   )
                 }
               />

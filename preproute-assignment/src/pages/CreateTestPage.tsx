@@ -3,9 +3,7 @@ import Breadcrumb from '@/components/layout/Breadcrumb';
 import TestForm from '@/features/tests/components/TestForm';
 
 export default function CreateTestPage() {
-  const handleSubmit = (data: any) => {
-    console.log(data);
-  };
+  
 
   return (
     <DashboardLayout>
