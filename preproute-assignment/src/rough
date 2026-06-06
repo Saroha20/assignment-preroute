@@ -1,0 +1,40 @@
+src/
+├── api/
+├── features/
+├── components/
+├── store/
+├── types/
+├── hooks/
+├── lib/
+├── constants/
+├── pages/
+├── router/
+
+
+PHASE 3
+
+Foundation is complete.
+
+Now help me implement Authentication.
+
+Generate only:
+
+* Auth API service
+* Auth types
+* Auth store
+* Auth hooks
+* Login form validation schema
+* Login flow
+
+Do NOT generate styling.
+
+Do NOT generate full Login page UI.
+
+I will build the UI myself from Figma.
+
+Focus on business logic and architecture.
+
+Wait for confirmation before continuing.
+
+
+
